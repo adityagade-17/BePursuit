@@ -1,0 +1,36 @@
+<!--
+title: {{service.name}} | {{site.name}}
+description: {{service.summary}} Book online with {{site.name}}.
+indexed: yes
+-->
+<section class="page-head">
+  <div class="container">
+    <i class="bi bi-{{service.icon}}" aria-hidden="true"></i>
+    <h1>{{service.name}}</h1>
+    <p>{{service.summary}}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="row gy-4 gx-lg-5">
+      <div class="col-lg-7 prose">
+        {{{service.description}}}
+      </div>
+      <div class="col-lg-5">
+        <aside class="summary">
+          <div class="amount">{{service.price}}</div>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-clock" aria-hidden="true"></i> About {{service.minutes}} minutes</li>
+            <li><i class="bi bi-geo-alt" aria-hidden="true"></i> {{service.place}}</li>
+          </ul>
+          <a class="btn btn-dark w-100" href="/book?service={{service.slug}}">Choose a time</a>
+          <a class="btn btn-link w-100" href="/book?service={{service.slug}}&amp;mode=enquiry">Ask us to call instead</a>
+        </aside>
+      </div>
+    </div>
+    <h2 class="mt-5">Other services</h2>
+    <div class="row g-4">
+      {{{others}}}
+    </div>
+  </div>
+</section>

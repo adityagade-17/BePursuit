@@ -1,0 +1,103 @@
+<!--
+title: Book care | {{site.name}}
+description: Reserve a time for a doctor, nurse, lab test or other service, or send an enquiry and we will call you back.
+indexed: yes
+script: book.js
+-->
+<section class="section">
+  <div class="container">
+    <h1 id="book-title">Book care</h1>
+    <form class="row gy-5 gx-lg-5" id="book-form" novalidate>
+      <div class="col-lg-8">
+        <fieldset>
+          <legend>How would you like to book?</legend>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <input class="btn-check" type="radio" name="mode" id="mode-reserve" value="reserve" checked>
+              <label class="choice choice-large" for="mode-reserve"><strong>Reserve a time</strong><span>Pick a slot and confirm it now.</span></label>
+            </div>
+            <div class="col-sm-6">
+              <input class="btn-check" type="radio" name="mode" id="mode-enquiry" value="enquiry">
+              <label class="choice choice-large" for="mode-enquiry"><strong>Send an enquiry</strong><span>We call you back. Nothing to pay.</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Service</legend>
+          <div class="choices" id="services"><p class="text-secondary">Loading services…</p></div>
+        </fieldset>
+
+        <fieldset data-for="reserve">
+          <legend>Day and time</legend>
+          <div id="slots"><p class="text-secondary">Choose a service to see open times.</p></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="name"><span data-for="reserve">Patient's name</span><span data-for="enquiry" hidden>Your name</span></label>
+              <input class="form-control" id="name" name="name" autocomplete="name" required minlength="2" maxlength="100">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="phone">Mobile number</label>
+              <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" pattern="\+?[0-9][0-9 \-]{8,16}[0-9]" data-message="Enter a valid phone number.">
+            </div>
+            <div class="col-12" id="address-row" data-for="reserve">
+              <label class="form-label" for="address">Address for the visit</label>
+              <textarea class="form-control" id="address" name="address" rows="2" autocomplete="street-address" maxlength="300"></textarea>
+            </div>
+            <div class="col-12" data-for="reserve">
+              <label class="form-label" for="notes">Anything we should know? <span class="optional">Optional</span></label>
+              <textarea class="form-control" id="notes" name="notes" rows="2" maxlength="500" placeholder="For example, floor and landmark"></textarea>
+            </div>
+            <div class="col-12" data-for="enquiry" hidden>
+              <label class="form-label" for="best">Best time to call <span class="optional">Optional</span></label>
+              <input class="form-control" id="best" name="best" maxlength="100">
+            </div>
+            <div class="col-12" data-for="enquiry" hidden>
+              <label class="form-label" for="message">How can we help? <span class="optional">Optional</span></label>
+              <textarea class="form-control" id="message" name="message" rows="3" maxlength="1000"></textarea>
+            </div>
+            <div class="trap" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset data-for="reserve" id="payment">
+          <legend>Payment</legend>
+          <div class="choices">
+            <span id="pay-online-wrap" hidden><input class="btn-check" type="radio" name="pay" id="pay-online" value="Online"><label class="choice" for="pay-online">Pay online now</label></span>
+            <span><input class="btn-check" type="radio" name="pay" id="pay-visit" value="AtVisit" checked><label class="choice" for="pay-visit">Pay at the visit</label></span>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="col-lg-4">
+        <aside class="summary sticky-lg-top">
+          <h2 id="summary-title">Your booking</h2>
+          <p class="fw-semibold fs-5 mb-1" id="summary-service">No service chosen yet</p>
+          <p id="summary-time"></p>
+          <div class="total"><span id="summary-label">Total</span><strong id="summary-price">–</strong></div>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn btn-dark btn-lg w-100" type="submit" id="submit">Reserve this time</button>
+          <p class="small mb-0 mt-3">By continuing you agree to our <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p>
+        </aside>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+      <h1 id="done-title" tabindex="-1"></h1>
+      <p class="fs-5" id="done-text"></p>
+      <dl id="done-details"></dl>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/account" id="done-account">See my bookings</a>
+        <a class="btn btn-outline-primary" href="/">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>

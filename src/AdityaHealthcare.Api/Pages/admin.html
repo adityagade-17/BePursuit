@@ -1,0 +1,33 @@
+<!--
+title: Dashboard | {{site.name}}
+description: Manage bookings, enquiries and services.
+script: admin.js
+-->
+<div class="admin" id="admin" hidden>
+  <nav class="admin-nav" aria-label="Dashboard">
+    <a href="#overview"><i class="bi bi-grid" aria-hidden="true"></i> Overview</a>
+    <a href="#bookings"><i class="bi bi-calendar-check" aria-hidden="true"></i> Bookings</a>
+    <a href="#enquiries"><i class="bi bi-telephone" aria-hidden="true"></i> Enquiries</a>
+    <a href="#slots"><i class="bi bi-clock" aria-hidden="true"></i> Time slots</a>
+    <a href="#practitioners"><i class="bi bi-person-badge" aria-hidden="true"></i> Practitioners</a>
+    <a href="#services"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Services</a>
+    <a href="#users" data-admin-only><i class="bi bi-people" aria-hidden="true"></i> Users</a>
+  </nav>
+  <div class="admin-body" id="view" aria-live="polite"></div>
+</div>
+<div class="modal fade" id="dialog" tabindex="-1" aria-labelledby="dialog-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg">
+    <form class="modal-content" id="dialog-form" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title" id="dialog-title"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="dialog-body"></div>
+      <div class="modal-footer">
+        <p class="form-error me-auto mb-0" role="alert" hidden></p>
+        <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" id="dialog-save">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

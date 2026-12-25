@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  {{#indexed}}<link rel="canonical" href="{{site.baseUrl}}{{path}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{site.baseUrl}}{{path}}">{{/indexed}}
+  <meta name="theme-color" content="#1f3fd1">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/lib/fonts-5.3.1/anek-latin-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/lib/bootstrap-5.3.9/bootstrap.min.css">
+  <link rel="stylesheet" href="/lib/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/lib/fonts-5.3.1/fonts.css">
+  <link rel="stylesheet" href="/css/site.css">
+  {{#structuredData}}<script type="application/ld+json">{{{structuredData}}}</script>{{/structuredData}}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="/">{{site.name}}</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="/#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#how">How it works</a></li>
+            <li class="nav-item"><a class="nav-link" href="/#contact">Contact</a></li>
+            <li class="nav-item" data-signed-out><a class="nav-link" href="/login">Log in</a></li>
+            <li class="nav-item" data-staff hidden><a class="nav-link" href="/admin">Dashboard</a></li>
+            <li class="nav-item" data-signed-in hidden><a class="nav-link" href="/account">My bookings</a></li>
+            <li class="nav-item" data-signed-in hidden><button class="nav-link" type="button" data-logout>Log out</button></li>
+            <li class="nav-item ms-lg-2"><a class="btn btn-accent" href="/book">Book care</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {{{body}}}
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-6">
+          <h2>Talk to us</h2>
+          <p>In a medical emergency, call 112 first. This website is not for emergencies.</p>
+          <a class="btn btn-accent" href="/book?mode=enquiry">Ask us to call</a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Contact</h3>
+          <ul class="list-unstyled">
+            {{#site.phone}}<li><a href="tel:{{site.phone}}">{{site.phone}}</a></li>{{/site.phone}}
+            {{#site.whatsapp}}<li><a href="https://wa.me/{{site.whatsapp}}">WhatsApp</a></li>{{/site.whatsapp}}
+            {{#site.email}}<li><a href="mailto:{{site.email}}">{{site.email}}</a></li>{{/site.email}}
+            {{#site.address}}<li>{{site.address}}</li>{{/site.address}}
+            <li><a href="/book?mode=enquiry">Send an enquiry</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Policies</h3>
+          <ul class="list-unstyled">
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/refunds">Refunds and cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">&copy; {{year}} {{site.name}}</p>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed top-0 end-0 p-3" id="toasts" aria-live="polite"></div>
+  <script src="/lib/bootstrap-5.3.9/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/site.js"></script>
+  {{#script}}<script type="module" src="/js/{{script}}"></script>{{/script}}
+</body>
+</html>

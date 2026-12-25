@@ -1,0 +1,33 @@
+<!--
+title: Create an account | {{site.name}}
+description: Create an account to reserve a time and manage your bookings.
+script: auth.js
+-->
+<section class="section">
+  <div class="container narrow">
+    <h1>Create an account</h1>
+    <form data-auth="register" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="fullName">Full name</label>
+        <input class="form-control" id="fullName" name="fullName" autocomplete="name" required minlength="2" maxlength="100">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="phone">Mobile number</label>
+        <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" pattern="\+?[0-9][0-9 \-]{8,16}[0-9]" data-message="Enter a valid phone number.">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required maxlength="100" pattern="(?=.*[A-Za-z])(?=.*\d).{10,}" data-message="Use 10 or more characters with at least one letter and one number." aria-describedby="password-help">
+        <div class="form-text" id="password-help">10 or more characters, with a letter and a number.</div>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-lg w-100" type="submit">Create account</button>
+      <p class="small mt-3">By creating an account you agree to our <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p>
+    </form>
+    <p class="mt-4">Already have an account? <a href="/login" data-keep-next>Log in</a></p>
+  </div>
+</section>

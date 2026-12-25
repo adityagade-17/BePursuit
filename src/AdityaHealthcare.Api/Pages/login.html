@@ -1,0 +1,25 @@
+<!--
+title: Log in | {{site.name}}
+description: Log in to see your bookings and payments.
+script: auth.js
+-->
+<section class="section">
+  <div class="container narrow">
+    <h1>Log in</h1>
+    <p id="login-note" hidden>Log in or create an account to finish your booking. We have kept your details.</p>
+    <form data-auth="login" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required maxlength="100">
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-lg w-100" type="submit">Log in</button>
+    </form>
+    <p class="mt-4"><a href="/forgot-password">Forgot your password?</a></p>
+    <p>New here? <a href="/register" data-keep-next>Create an account</a></p>
+  </div>
+</section>

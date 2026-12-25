@@ -1,0 +1,36 @@
+@host = https://localhost:7180
+# Log in first, then paste the accessToken from the reply here.
+@token = paste-access-token
+
+### Log in
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "Admin-local-2026" }
+
+### Services
+GET {{host}}/api/services
+
+### Open slots for a service
+GET {{host}}/api/services/1/slots
+
+### Send an enquiry
+POST {{host}}/api/enquiries
+Content-Type: application/json
+
+{ "name": "Test Person", "phone": "9800000000", "serviceId": 1, "message": "Please call after 5 pm" }
+
+### Reserve a time
+POST {{host}}/api/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "timeSlotId": 1, "patientName": "Test Person", "contactPhone": "9800000000", "address": "12 Example Road", "paymentMethod": "AtVisit" }
+
+### My bookings
+GET {{host}}/api/bookings
+Authorization: Bearer {{token}}
+
+### Dashboard (staff and admin)
+GET {{host}}/api/admin/dashboard
+Authorization: Bearer {{token}}
